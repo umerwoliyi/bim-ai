@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a12">
+<meta name="description" content="BIM AI by Muzayen Kedir. From Ethiopia, For the World.">
+<title>BIM AI | Biftu Intelligent Mind</title>
+
+<style>
+:root{
+  --bg:#080a12;
+  --panel:#111522;
+  --gold:#e6b94f;
+  --blue:#36a5ff;
+  --text:#f5f5f5;
+  --muted:#9ca3b5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 7%;
+  border-bottom:1px solid #252a38;
+  background:#090c15;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:43px;height:43px;border-radius:13px;
+  display:grid;place-items:center;
+  color:#080a12;font-weight:900;font-size:22px;
+  background:linear-gradient(135deg,#f6d778,#b47b19);
+  box-shadow:0 0 22px #d9a52c55;
+}
+.brand h2{font-size:19px;margin:0}
+.brand small{color:var(--gold);font-size:10px;letter-spacing:2px}
+select{
+  background:#171c2a;color:white;
+  border:1px solid #343b4d;
+  border-radius:9px;padding:10px;
+  max-width:145px;
+}
+main{max-width:950px;margin:auto;padding:55px 20px}
+.hero{text-align:center;margin-bottom:35px}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;font-weight:bold;
+}
+h1{
+  font-size:clamp(35px,7vw,60px);
+  line-height:1.12;margin:17px 0;
+}
+h1 span{
+  background:linear-gradient(90deg,#f4d477,#55baff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{color:var(--muted);line-height:1.7}
+.chat{
+  background:linear-gradient(145deg,#141a29,#0e1220);
+  border:1px solid #30384a;
+  border-radius:20px;padding:22px;
+  box-shadow:0 15px 60px #0008;
+}
+.chat-top{
+  display:flex;align-items:center;gap:10px;
+  padding-bottom:15px;
+  border-bottom:1px solid #2a3040;
+}
+.status{
+  width:9px;height:9px;
+  border-radius:50%;background:#42d69a;
+}
+.chat-top strong{font-size:14px}
+.chat-top small{
+  color:var(--muted);margin-left:auto;
+}
+.messages{
+  min-height:210px;max-height:380px;
+  overflow:auto;padding:20px 3px;
+  display:flex;flex-direction:column;gap:15px;
+}
+.message{
+  padding:13px 16px;border-radius:14px;
+  max-width:88%;line-height:1.6;
+  font-size:14px;white-space:pre-wrap;
+}
+.bot{background:#20283a;align-self:flex-start}
+.user{background:#173d5c;align-self:flex-end}
+.composer{
+  display:flex;gap:9px;padding:8px;
+  background:#090e19;
+  border:1px solid #30394d;
+  border-radius:13px;
+}
+textarea{
+  flex:1;resize:none;min-width:0;height:48px;
+  background:transparent;color:white;
+  border:0;outline:0;padding:13px;
+  font:inherit;
+}
+button{
+  border:0;border-radius:10px;padding:0 18px;
+  background:linear-gradient(135deg,#f1cf70,#c38b27);
+  color:#10111a;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{
+  font-size:11px;color:#8e96a9;
+  text-align:center;margin-top:13px;line-height:1.6;
+}
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;margin-top:30px;
+}
+.feature{
+  background:#101522;
+  border:1px solid #252d40;
+  border-radius:14px;padding:18px;
+}
+.feature b{color:var(--gold);font-size:14px}
+.feature p{
+  font-size:12px;color:var(--muted);line-height:1.5;
+}
+footer{
+  text-align:center;padding:30px 15px;
+  color:#8790a2;font-size:12px;
+  border-top:1px solid #252a38;margin-top:45px;
+  line-height:1.8;
+}
+footer strong{color:var(--gold)}
+@media(max-width:600px){
+  header{padding:14px}
+  main{padding:38px 13px}
+  .features{grid-template-columns:1fr}
+  .chat{padding:14px}
+  .message{max-width:95%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">B</div>
+    <div>
+      <h2>BIM AI</h2>
+      <small>BIFTU INTELLIGENT MIND</small>
+    </div>
+  </div>
+
+  <select id="language" onchange="changeLanguage()">
+    <option value="om">Afaan Oromoo</option>
+    <option value="am">አማርኛ</option>
+    <option value="en">English</option>
+  </select>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">
+    ETHIOPIAN INNOVATION · GLOBAL INTELLIGENCE
+  </div>
+
+  <h1 id="headline">
+    Beekumsa <span>Haaraa</span> Waliin.
+  </h1>
+
+  <p id="subtitle">
+    Gargaaraa sammuu namtolchee barnoota, yaada,
+    kalaqaafi beekumsaaf si gargaaru.
+    Itoophiyaa keessatti ijaaramaa, addunyaaf qophaa’aa.
+  </p>
+</section>
+
+<section class="chat">
+
+  <div class="chat-top">
+    <span class="status"></span>
+    <strong>BIM AI Assistant</strong>
+    <small id="online">Prototype interface</small>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="message bot" id="welcome">
+      Baga nagaan dhuftan! Ani BIM AI dha.
+      Afaan Oromoo, Afaan Amaaraa ykn Englishiin
+      na gaafachuu dandeessa.
+    </div>
+  </div>
+
+  <div class="composer">
+    <textarea
+      id="question"
+      placeholder="Gaaffii kee asitti barreessi..."
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"
+    ></textarea>
+
+    <button id="send" onclick="sendMessage()">Ergi</button>
+  </div>
+
+  <div class="note" id="notice">
+    Kun interface jalqabaa qofa.
+    AI model itti aanutti walqabsiifna.
+  </div>
+
+</section>
+
+<section class="features">
+
+  <div class="feature">
+    <b>🌍 Multilingual AI</b>
+    <p>
+      Afaan Oromoo, Afaan Amaaraa fi English deeggaruuf
+      kan qophaa'e.
+    </p>
+  </div>
+
+  <div class="feature">
+    <b>🧠 Intelligent Assistant</b>
+    <p>
+      Barachuu, kalaquu fi rakkoo furuuf
+      kan gargaaru.
+    </p>
+  </div>
+
+  <div class="feature">
+    <b>🚀 Made in Ethiopia</b>
+    <p>
+      Kalaqa Itoophiyaa irraa ka'ee addunyaaf
+      tajaajilu ijaaruu.
+    </p>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <strong>BIM AI by Muzayen Kedir</strong>
+  <br>
+  From Ethiopia, For the World.
+  <br>
+  © 2027 BIM AI. All rights reserved.
+</footer>
+
+<script>
+
+const translations = {
+
+  om:{
+    headline:'Beekumsa <span>Haaraa</span> Waliin.',
+    subtitle:'Gargaaraa sammuu namtolchee barnoota, yaada, kalaqaafi beekumsaaf si gargaaru. Itoophiyaa keessatti ijaaramaa, addunyaaf qophaa’aa.',
+    welcome:'Baga nagaan dhuftan! Ani BIM AI dha. Afaan Oromoo, Afaan Amaaraa ykn Englishiin na gaafachuu dandeessa.',
+    placeholder:'Gaaffii kee asitti barreessi...',
+    send:'Ergi',
+    notice:'Kun interface jalqabaa qofa. AI model itti aanutti walqabsiifna.',
+    reply:'Galatoomi gaaffii keetiif! Kun interface jalqabaa BIM AI ti. Amma model AI dhugaa itti hin walqabne. Sadarkaa itti aanu keessatti walqabsiifna.'
+  },
+
+  am:{
+    headline:'አዲስ <span>እውቀት</span> ከእርስዎ ጋር።',
+    subtitle:'ለትምህርት፣ ለሀሳብ፣ ለፈጠራ እና ለእውቀት የሚረዳዎት ብልህ ረዳት።',
+    welcome:'ወደ BIM AI በደህና መጡ! በአማርኛ፣ በኦሮምኛ ወይም በእንግሊዝኛ ይጠይቁኝ።',
+    placeholder:'ጥያቄዎን እዚህ ይጻፉ...',
+    send:'ላክ',
+    notice:'ይህ የመጀመሪያ የድረ-ገጽ ንድፍ ነው። AI ሞዴል በሚቀጥለው ደረጃ ይገናኛል።',
+    reply:'ስለጥያቄዎ እናመሰግናለን! ይህ የBIM AI የመጀመሪያ ንድፍ ነው። እውነተኛው AI ገና አልተገናኘም።'
+  },
+
+  en:{
+    headline:'Meet Your <span>Intelligent</span> Future.',
+    subtitle:'Your intelligent assistant for learning, ideas, creativity and knowledge. Built in Ethiopia, designed for the world.',
+    welcome:'Welcome to BIM AI! You can communicate with us in Afaan Oromoo, Amharic or English.',
+    placeholder:'Type your question here...',
+    send:'Send',
+    notice:'This is the first interface prototype. AI model integration comes next.',
+    reply:'Thank you for your question! This is the first BIM AI interface prototype. The actual AI model has not been connected yet.'
+  }
+
+};
+
+function changeLanguage(){
+
+  const lang = document.getElementById('language').value;
+  const t = translations[lang];
+
+  document.documentElement.lang = lang;
+
+  document.getElementById('headline').innerHTML = t.headline;
+  document.getElementById('subtitle').textContent = t.subtitle;
+  document.getElementById('welcome').textContent = t.welcome;
+  document.getElementById('question').placeholder = t.placeholder;
+  document.getElementById('send').textContent = t.send;
+  document.getElementById('notice').textContent = t.notice;
+
+}
+
+function sendMessage(){
+
+  const input = document.getElementById('question');
+  const value = input.value.trim();
+
+  if(!value) return;
+
+  const lang = document.getElementById('language').value;
+  const messages = document.getElementById('messages');
+
+  const user = document.createElement('div');
+  user.className = 'message user';
+  user.textContent = value;
+  messages.appendChild(user);
+
+  const bot = document.createElement('div');
+  bot.className = 'message bot';
+  bot.textContent = translations[lang].reply;
+  messages.appendChild(bot);
+
+  input.value = '';
+  messages.scrollTop = messages.scrollHeight;
+
+}
+
+</script>
+</body>
+</html>
